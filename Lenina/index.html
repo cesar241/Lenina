@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para você, Lenina ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,900;1,400&family=Dancing+Script:wght@700&family=Cormorant+Garamond:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    background: #0d0508;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    overflow: hidden;
+    cursor: default;
+  }
+
+  /* ── FUNDO COM PÉTALAS ── */
+  #petals {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .petal {
+    position: absolute;
+    top: -60px;
+    font-size: 1.2rem;
+    opacity: 0;
+    animation: falling linear infinite;
+    user-select: none;
+  }
+  @keyframes falling {
+    0%   { transform: translateY(-60px) rotate(0deg) translateX(0px); opacity: 0; }
+    10%  { opacity: 0.8; }
+    85%  { opacity: 0.6; }
+    100% { transform: translateY(110vh) rotate(720deg) translateX(60px); opacity: 0; }
+  }
+
+  /* ── BRILHOS DE FUNDO ── */
+  .glow {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+    animation: breathe 6s ease-in-out infinite;
+  }
+  .glow-1 {
+    width: 400px; height: 400px;
+    background: rgba(200, 40, 70, 0.18);
+    top: -100px; left: -100px;
+    animation-delay: 0s;
+  }
+  .glow-2 {
+    width: 300px; height: 300px;
+    background: rgba(180, 100, 30, 0.12);
+    bottom: -80px; right: -80px;
+    animation-delay: 3s;
+  }
+  .glow-3 {
+    width: 200px; height: 200px;
+    background: rgba(200, 40, 80, 0.1);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation-delay: 1.5s;
+  }
+  @keyframes breathe {
+    0%,100% { opacity: 0.6; transform: scale(1); }
+    50%      { opacity: 1;   transform: scale(1.15); }
+  }
+
+  /* ── CARD CENTRAL ── */
+  .card {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    padding: 1rem;
+    animation: fadeIn 2s ease both;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* rosa ornamental */
+  .rose-icon {
+    font-size: 4rem;
+    animation: pulse 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(232,64,90,0.6));
+  }
+  @keyframes pulse {
+    0%,100% { transform: scale(1) rotate(-5deg); }
+    50%      { transform: scale(1.12) rotate(5deg); }
+  }
+
+  /* "para você" */
+  .para-voce {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.3rem, 5vw, 2rem);
+    color: #c9a84c;
+    letter-spacing: 0.05em;
+    animation: fadeIn 2s ease 0.4s both;
+    opacity: 0;
+  }
+
+  /* nome */
+  .nome {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(3.5rem, 16vw, 8rem);
+    line-height: 1;
+    background: linear-gradient(135deg, #f7c5cf, #e8405a, #c9a84c, #f7c5cf);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 5s ease infinite, fadeIn 2s ease 0.8s both;
+    opacity: 0;
+  }
+  @keyframes gradientShift {
+    0%,100% { background-position: 0% 50%; }
+    50%      { background-position: 100% 50%; }
+  }
+
+  /* frase */
+  .frase {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(1rem, 3.5vw, 1.5rem);
+    color: rgba(253, 246, 240, 0.7);
+    max-width: 340px;
+    line-height: 1.7;
+    animation: fadeIn 2s ease 1.2s both;
+    opacity: 0;
+  }
+
+  /* divisor */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    animation: fadeIn 2s ease 1.5s both;
+    opacity: 0;
+  }
+  .divider-line {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(232,64,90,0.5), transparent);
+  }
+  .divider-dot { color: #e8405a; font-size: 1.2rem; }
+
+  /* botão */
+  .btn-wrapper {
+    animation: fadeIn 2s ease 1.8s both;
+    opacity: 0;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 1.1rem 3rem;
+    background: linear-gradient(135deg, #c0263f, #e8405a, #c0263f);
+    background-size: 200% 200%;
+    border: none;
+    border-radius: 60px;
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 3vw, 1.3rem);
+    text-decoration: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 6px 30px rgba(232,64,90,0.35);
+    animation: gradientShift 4s ease infinite;
+  }
+  .btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0);
+    transition: background 0.3s;
+    border-radius: 60px;
+  }
+  .btn:hover {
+    transform: scale(1.07) translateY(-3px);
+    box-shadow: 0 14px 40px rgba(232,64,90,0.55);
+  }
+  .btn:hover::before { background: rgba(255,255,255,0.08); }
+  .btn:active { transform: scale(0.98); }
+  .btn-heart {
+    font-size: 1.2rem;
+    animation: pulse 1.5s ease infinite;
+  }
+
+  /* texto abaixo do botão */
+  .hint {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: -0.5rem;
+    animation: fadeIn 2s ease 2.2s both;
+    opacity: 0;
+  }
+
+  /* data */
+  .data {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1rem, 3vw, 1.3rem);
+    color: rgba(201,168,76,0.6);
+    animation: fadeIn 2s ease 2.4s both;
+    opacity: 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- brilhos -->
+<div class="glow glow-1"></div>
+<div class="glow glow-2"></div>
+<div class="glow glow-3"></div>
+
+<!-- pétalas -->
+<div id="petals"></div>
+
+<!-- conteúdo -->
+<div class="card">
+  <div class="rose-icon">🌹</div>
+
+  <p class="para-voce">uma surpresa especial para</p>
+
+  <h1 class="nome">Lenina</h1>
+
+  <p class="frase">
+    "Você ilumina a minha vida de um jeito<br>que só você sabe fazer."
+  </p>
+
+  <div class="divider">
+    <div class="divider-line"></div>
+    <span class="divider-dot">✦</span>
+    <div class="divider-line"></div>
+  </div>
+
+  <div class="btn-wrapper">
+    <a class="btn" href="aniversario.html"> 
+      <span class="btn-heart">❤️</span>
+      Clique aqui, meu amor
+      <span class="btn-heart">❤️</span>
+    </a>
+  </div>
+
+  <p class="hint">toque para abrir sua surpresa</p>
+  <p class="data">07 de Abril ✨</p>
+</div>
+
+<script>
+  // pétalas caindo
+  const container = document.getElementById('petals');
+  const items = ['🌸','🌹','🍃','✨','💕','🌷','❤️','💖'];
+  for (let i = 0; i < 30; i++) {
+    const el = document.createElement('div');
+    el.className = 'petal';
+    el.textContent = items[Math.floor(Math.random() * items.length)];
+    el.style.left       = Math.random() * 100 + '%';
+    el.style.fontSize   = (0.6 + Math.random() * 1.1) + 'rem';
+    const dur           = 7 + Math.random() * 10;
+    el.style.animationDuration = dur + 's';
+    el.style.animationDelay   = (Math.random() * 10) + 's';
+    container.appendChild(el);
+  }
+</script>
+</body>
+</html>

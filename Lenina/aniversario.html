@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Aniversário, Lenina ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #e8405a;
+    --rose-light: #f7a8b5;
+    --rose-dark: #c0263f;
+    --cream: #fdf6f0;
+    --gold: #c9a84c;
+    --gold-light: #f0d98a;
+    --deep: #1a0a0f;
+    --blush: #f9e4e8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep);
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── PARTICLES ── */
+  #particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .heart-particle {
+    position: absolute;
+    font-size: 1rem;
+    opacity: 0;
+    animation: floatUp linear infinite;
+    user-select: none;
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.6; }
+    90%  { opacity: 0.3; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    padding: 1.2rem 2rem;
+    background: linear-gradient(to bottom, rgba(26,10,15,0.95), transparent);
+    backdrop-filter: blur(4px);
+  }
+  nav a {
+    color: var(--rose-light);
+    text-decoration: none;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+    position: relative;
+  }
+  nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0; right: 0;
+    height: 1px;
+    background: var(--rose);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+  nav a:hover { color: var(--gold-light); }
+  nav a:hover::after { transform: scaleX(1); }
+
+  /* ── SECTION BASE ── */
+  section {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 6rem 2rem 4rem;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    background: radial-gradient(ellipse at 50% 30%, #3d0a18 0%, #1a0a0f 70%);
+    text-align: center;
+    gap: 1.5rem;
+  }
+  .hero-subtitle {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
+    color: var(--gold-light);
+    letter-spacing: 0.05em;
+    animation: fadeDown 1s ease both;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 12vw, 9rem);
+    font-weight: 900;
+    line-height: 1;
+    background: linear-gradient(135deg, #f7c5cf, #e8405a, #c9a84c, #f7c5cf);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 4s ease infinite, fadeUp 1s ease 0.3s both;
+  }
+  @keyframes gradientShift {
+    0%,100% { background-position: 0% 50%; }
+    50%      { background-position: 100% 50%; }
+  }
+  .hero-date {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    color: var(--rose-light);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    animation: fadeUp 1s ease 0.6s both;
+  }
+  .rose-divider {
+    font-size: 2rem;
+    animation: pulse 2s ease infinite;
+  }
+  @keyframes pulse {
+    0%,100% { transform: scale(1); }
+    50%      { transform: scale(1.2); }
+  }
+
+  /* ── COUNTER ── */
+  #counter {
+    background: radial-gradient(ellipse at 50% 60%, #250510 0%, #0f0508 80%);
+    gap: 2rem;
+    text-align: center;
+  }
+  .counter-love-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(2rem, 6vw, 4.5rem);
+    color: var(--cream);
+    line-height: 1.2;
+  }
+  .counter-love-text span {
+    color: var(--rose);
+    font-style: normal;
+    font-weight: 900;
+  }
+  .counter-grid {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 1rem;
+  }
+  .counter-box {
+    background: linear-gradient(145deg, rgba(232,64,90,0.15), rgba(201,168,76,0.08));
+    border: 1px solid rgba(232,64,90,0.3);
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    min-width: 140px;
+    position: relative;
+    overflow: hidden;
+  }
+  .counter-box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(232,64,90,0.05), transparent);
+    border-radius: 16px;
+  }
+  .counter-num {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 900;
+    color: var(--rose);
+    display: block;
+    line-height: 1;
+    text-shadow: 0 0 30px rgba(232,64,90,0.5);
+  }
+  .counter-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    color: var(--rose-light);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+    display: block;
+  }
+  .counter-seconds-box {
+    border-color: rgba(201,168,76,0.4);
+  }
+  .counter-seconds-box .counter-num {
+    color: var(--gold);
+    text-shadow: 0 0 30px rgba(201,168,76,0.5);
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+  }
+
+  /* ── QUIZ ── */
+  #quiz {
+    background: radial-gradient(ellipse at 50% 40%, #1a0818 0%, #0d0510 80%);
+    gap: 2rem;
+    max-width: 800px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .quiz-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    color: var(--cream);
+    text-align: center;
+  }
+  .quiz-title em {
+    color: var(--rose);
+    font-style: italic;
+  }
+  .quiz-progress-bar {
+    width: 100%;
+    max-width: 500px;
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .quiz-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--rose), var(--gold));
+    border-radius: 2px;
+    transition: width 0.5s ease;
+  }
+  .quiz-question-num {
+    font-size: 0.85rem;
+    color: var(--rose-light);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .quiz-card {
+    background: linear-gradient(145deg, rgba(232,64,90,0.08), rgba(26,10,15,0.9));
+    border: 1px solid rgba(232,64,90,0.2);
+    border-radius: 20px;
+    padding: 2rem;
+    width: 100%;
+    max-width: 680px;
+  }
+  .quiz-question-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.2rem, 3vw, 1.6rem);
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+    text-align: center;
+    font-style: italic;
+  }
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .quiz-option {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(232,64,90,0.2);
+    border-radius: 12px;
+    padding: 1rem 1.4rem;
+    cursor: pointer;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    color: var(--cream);
+    transition: all 0.25s ease;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .quiz-option:hover {
+    background: rgba(232,64,90,0.15);
+    border-color: var(--rose);
+    transform: translateX(4px);
+  }
+  .quiz-option.correct {
+    background: rgba(40,200,100,0.2);
+    border-color: #40c870;
+    color: #a0ffcc;
+  }
+  .quiz-option.wrong {
+    background: rgba(232,64,90,0.2);
+    border-color: var(--rose);
+    color: var(--rose-light);
+  }
+  .quiz-option.disabled { pointer-events: none; }
+  .option-letter {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: var(--rose);
+    font-size: 1.1rem;
+    min-width: 1.5rem;
+  }
+  .quiz-next-btn {
+    margin-top: 1.5rem;
+    padding: 0.9rem 2.5rem;
+    background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+    border: none;
+    border-radius: 50px;
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: none;
+    align-self: center;
+  }
+  .quiz-next-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(232,64,90,0.4);
+  }
+  .quiz-next-btn.visible { display: block; }
+
+  /* ── QUIZ RESULT ── */
+  .quiz-result {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    text-align: center;
+    width: 100%;
+    max-width: 680px;
+  }
+  .quiz-result.visible { display: flex; }
+  .result-score {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(4rem, 12vw, 8rem);
+    font-weight: 900;
+    line-height: 1;
+  }
+  .result-message {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+    line-height: 1.5;
+    max-width: 520px;
+  }
+  .result-image-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+  }
+  .result-image-label {
+    font-size: 0.9rem;
+    color: var(--rose-light);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .result-image-upload {
+    display: none;
+  }
+  .result-image-btn {
+    padding: 0.8rem 2rem;
+    background: rgba(232,64,90,0.15);
+    border: 1px dashed var(--rose);
+    border-radius: 12px;
+    color: var(--rose-light);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .result-image-btn:hover {
+    background: rgba(232,64,90,0.25);
+    color: var(--cream);
+  }
+  .result-image-preview {
+    max-width: 320px;
+    max-height: 320px;
+    border-radius: 16px;
+    border: 2px solid var(--rose);
+    object-fit: cover;
+    box-shadow: 0 0 40px rgba(232,64,90,0.3);
+    display: none;
+  }
+  .quiz-retry-btn {
+    padding: 0.8rem 2rem;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50px;
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 0.5rem;
+  }
+  .quiz-retry-btn:hover {
+    border-color: var(--rose-light);
+    color: var(--rose-light);
+  }
+
+  /* ── LETTER ── */
+  #letter {
+    background: radial-gradient(ellipse at 30% 50%, #200810 0%, #0d0508 80%);
+    gap: 2.5rem;
+    max-width: 800px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .letter-header {
+    text-align: center;
+  }
+  .letter-header .script {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.5rem, 5vw, 3rem);
+    color: var(--gold-light);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+  .letter-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 6vw, 4rem);
+    font-weight: 900;
+    color: var(--cream);
+  }
+  .letter-card {
+    background: linear-gradient(145deg, rgba(232,64,90,0.06), rgba(201,168,76,0.03));
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 24px;
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+    max-width: 680px;
+    width: 100%;
+  }
+  .letter-card::before {
+    content: '❝';
+    position: absolute;
+    top: 1rem; left: 2rem;
+    font-size: 6rem;
+    color: rgba(232,64,90,0.1);
+    font-family: 'Playfair Display', serif;
+    line-height: 1;
+  }
+  .letter-card::after {
+    content: '❞';
+    position: absolute;
+    bottom: 0rem; right: 2rem;
+    font-size: 6rem;
+    color: rgba(201,168,76,0.1);
+    font-family: 'Playfair Display', serif;
+    line-height: 1;
+  }
+  .letter-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+    line-height: 2;
+    color: var(--cream);
+    font-weight: 300;
+    position: relative;
+    z-index: 1;
+  }
+  .letter-text p + p { margin-top: 1.2rem; }
+  .letter-signature {
+    text-align: right;
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    color: var(--rose-light);
+    margin-top: 2rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 3rem 2rem;
+    background: rgba(0,0,0,0.4);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.1em;
+  }
+  footer span { color: var(--rose); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .counter-box { min-width: 100px; padding: 1rem 1.2rem; }
+    .letter-card { padding: 2rem 1.5rem; }
+    nav { gap: 1rem; font-size: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating hearts -->
+<div id="particles"></div>
+
+<!-- Navigation -->
+<nav>
+  <a href="#hero">Início</a>
+  <a href="#counter">Amor</a>
+  <a href="#quiz">Quiz</a>
+  <a href="#letter">Carta</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <p class="hero-subtitle reveal">para a minha pessoa favorita no mundo inteiro ✨</p>
+  <h1 class="hero-title reveal">Feliz<br>Aniversário</h1>
+  <div class="rose-divider">🌹</div>
+  <p class="hero-date reveal">07 de Abril • Lenina ❤️</p>
+</section>
+
+<!-- COUNTER -->
+<section id="counter">
+  <div class="counter-love-text reveal">
+    eu te amo <span>a</span>
+  </div>
+  <div class="counter-grid reveal">
+    <div class="counter-box">
+      <span class="counter-num" id="cnt-months">0</span>
+      <span class="counter-label">meses</span>
+    </div>
+    <div class="counter-box">
+      <span class="counter-num" id="cnt-weeks">0</span>
+      <span class="counter-label">semanas</span>
+    </div>
+    <div class="counter-box">
+      <span class="counter-num" id="cnt-days">0</span>
+      <span class="counter-label">dias</span>
+    </div>
+    <div class="counter-box counter-seconds-box">
+      <span class="counter-num" id="cnt-seconds">0</span>
+      <span class="counter-label">segundos</span>
+    </div>
+  </div>
+  <p class="reveal" style="font-family:'Dancing Script',cursive;font-size:1.4rem;color:var(--rose-light);margin-top:1rem;">e vou te amar por muito mais... 🌹</p>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" style="width:100%;">
+  <div class="quiz-title reveal">
+    <em>"O quanto</em> você me ama?"
+  </div>
+
+  <div class="quiz-progress-bar reveal">
+    <div class="quiz-progress-fill" id="quizProgress" style="width:0%"></div>
+  </div>
+  <p class="quiz-question-num reveal" id="quizQuestionNum">Questão 1 de 10</p>
+
+  <div class="quiz-card reveal" id="quizCard">
+    <p class="quiz-question-text" id="quizQuestionText"></p>
+    <div class="quiz-options" id="quizOptions"></div>
+  </div>
+  <button class="quiz-next-btn" id="quizNextBtn">Próxima →</button>
+
+  <div class="quiz-result" id="quizResult">
+    <div class="result-score" id="resultScore"></div>
+    <p class="result-message" id="resultMessage"></p>
+    <div class="result-image-section">
+      <p class="result-image-label">📸 adicione uma foto nossa aqui</p>
+      <label class="result-image-btn" for="resultImageInput">Escolher imagem</label>
+      <input type="file" accept="image/*" class="result-image-upload" id="resultImageInput">
+      <img class="result-image-preview" id="resultImagePreview" alt="nossa foto">
+    </div>
+    <button class="quiz-retry-btn" onclick="restartQuiz()">↩ Tentar de novo</button>
+  </div>
+</section>
+
+<!-- LETTER -->
+<section id="letter">
+  <div class="letter-header reveal">
+    <span class="script">uma carta para você,</span>
+    <h2>Lenina 💌</h2>
+  </div>
+
+  <div class="letter-card reveal">
+    <div class="letter-text">
+      <p>
+        Eu sei que não fui o melhor de todos para você. Errei muito, e possivelmente ainda vou errar. Mas você sempre me perdoou, e eu sou profundamente grato por isso — por cada vez que você escolheu ficar, por cada vez que você me deu uma nova chance de te mostrar o quanto te amo.
+      </p>
+      <p>
+        Eu quero construir uma vida ao seu lado, de uma forma que você nem consiga entender a dimensão da minha vontade. Cada momento que passei com você foi mágico. Cada abraço que você me deu ficou guardado aqui dentro. Cada sentimento que vivemos juntos — seja de felicidade, raiva, tristeza, ciúmes ou culpa — eu sempre fui feliz com você.
+      </p>
+      <p>
+        Você ilumina a minha vida, Lenina. E eu te amo profundamente, de um jeito que eu não consigo expressar só em palavras.
+      </p>
+      <p>
+        Eu sei que atualmente está muito difícil pra gente. Que o nosso relacionamento não anda bem — mas anda firme. E isso importa mais do que qualquer coisa. Sou muito grato por cada segundo que passei com você, por cada pequeno momento e cada palavra que trocamos.
+      </p>
+      <p>
+        Você fez a minha vida muito mais feliz do que ela jamais foi. Desde o dia em que eu te mandei mensagem pela primeira vez, sem dúvidas, eu já era um homem muito mais feliz.
+      </p>
+      <p>
+        Me desculpe por cada erro que eu cometi com você. E muito obrigado por fazer parte da minha vida, meu amor. ❤️
+      </p>
+    </div>
+    <p class="letter-signature">Com todo o meu amor, César 🌹</p>
+  </div>
+</section>
+
+<footer>
+  feito com <span>❤️</span> para Lenina • 07 de Abril
+</footer>
+
+<script>
+  // ── PARTICLES ──
+  const particleContainer = document.getElementById('particles');
+  const emojis = ['❤️','🌹','💕','💖','✨','🌸','💗','💝'];
+  for (let i = 0; i < 25; i++) {
+    const el = document.createElement('div');
+    el.className = 'heart-particle';
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.left = Math.random() * 100 + '%';
+    el.style.fontSize = (0.7 + Math.random() * 1.2) + 'rem';
+    el.style.animationDuration = (8 + Math.random() * 12) + 's';
+    el.style.animationDelay = (Math.random() * 10) + 's';
+    particleContainer.appendChild(el);
+  }
+
+  // ── COUNTER ──
+  const startDate = new Date('2024-11-25T00:00:00');
+  function updateCounter() {
+    const now = new Date();
+    const diff = now - startDate;
+    const totalSeconds = Math.floor(diff / 1000);
+    const totalMinutes = Math.floor(totalSeconds / 60);
+    const totalHours   = Math.floor(totalMinutes / 60);
+    const totalDays    = Math.floor(totalHours / 24);
+    const totalWeeks   = Math.floor(totalDays / 7);
+
+    // months (approximate)
+    let months = (now.getFullYear() - startDate.getFullYear()) * 12 + (now.getMonth() - startDate.getMonth());
+    if (now.getDate() < startDate.getDate()) months--;
+
+    document.getElementById('cnt-months').textContent  = months;
+    document.getElementById('cnt-weeks').textContent   = totalWeeks;
+    document.getElementById('cnt-days').textContent    = totalDays;
+    document.getElementById('cnt-seconds').textContent = totalSeconds.toLocaleString('pt-BR');
+  }
+  updateCounter();
+  setInterval(updateCounter, 1000);
+
+  // ── QUIZ ──
+  const questions = [
+    {
+      q: "Que dia nós nos falamos pela primeira vez?",
+      options: ["1 de abril de 2024","25 de dezembro de 2024","12 de novembro de 2024","17 de janeiro de 2024"],
+      correct: 2
+    },
+    {
+      q: "Qual foi o assunto que conversamos no primeiro dia?",
+      options: ["Sobre o Victor Hugo","Sobre o Diogo","Sobre a Isabella","Sobre o Micael"],
+      correct: 1
+    },
+    {
+      q: "Que dia declaramos os nossos sentimentos um para o outro?",
+      options: ["Dia 25 de novembro de 2024","Dia 22 de janeiro de 2025","Dia 29 de novembro de 2024","Dia 25 de abril de 2024"],
+      correct: 0
+    },
+    {
+      q: "Quem é a pessoa que o César mais ama?",
+      options: ["Lenina Daniely Meira de Oliveira","Nada","Nada","Nada"],
+      correct: 0
+    },
+    {
+      q: "Qual o jeito que o César mais gosta de demonstrar amor?",
+      options: ["Espancando a Lenina","Batendo na Lenina","Xingando a Lenina","Falando que ama e ficando de grude com a Lenina em qualquer lugar do planeta Terra 🥰"],
+      correct: 3
+    },
+    {
+      q: "Quem ama mais nessa relação?",
+      options: ["O César","A Lenina","Os dois se amam de forma equivalente","Nenhum deles se ama"],
+      correct: 0
+    },
+    {
+      q: "Qual a cor favorita do César?",
+      options: ["Azul","Vermelho","Verde","Preto"],
+      correct: 2
+    },
+    {
+      q: "Se terminarmos, o César vai aceitar sem sequestrar a Lenina?",
+      options: ["Não","Ele nunca faria isso 😇","Lógico que não — ele vai sequestrar ela e prender em cativeiro até ela aceitar ele de volta","Ele vai aceitar numa boa"],
+      correct: 2
+    },
+    {
+      q: "Quem é a menina mais linda do mundo?",
+      options: ["Lenina 😍","Lenina, claro 😍","Lenina, óbvio 😍","Lenina, logicamente 😍"],
+      correct: 0 // todas certas, mas só a 0 conta 😂
+    },
+    {
+      q: "O que o César mais quer da vida?",
+      options: [
+        "Ser rico, ajudar a família — porém infeliz sem a Lenina",
+        "Ser pobre, não ajudar a família e não ter a Lenina",
+        "Ser morador de rua",
+        "Ser rico, ajudar a família e ser MUITO feliz ao lado da Lenina ❤️"
+      ],
+      correct: 3
+    }
+  ];
+
+  // for Q9, all options give points
+  const allCorrectQ = [8]; // index 8 = question 9
+
+  let currentQ = 0;
+  let score = 0;
+  let answered = false;
+  const letters = ['A','B','C','D'];
+
+  function loadQuestion() {
+    const q = questions[currentQ];
+    document.getElementById('quizQuestionText').textContent = q.q;
+    document.getElementById('quizQuestionNum').textContent = `Questão ${currentQ + 1} de 10`;
+    document.getElementById('quizProgress').style.width = (currentQ / 10 * 100) + '%';
+
+    const opts = document.getElementById('quizOptions');
+    opts.innerHTML = '';
+    q.options.forEach((opt, i) => {
+      if (!opt || opt === 'Nada' && i > 0 && q.q.includes('mais ama')) {
+        // skip dummy "Nada" options — still render but greyed
+      }
+      const btn = document.createElement('button');
+      btn.className = 'quiz-option';
+      btn.innerHTML = `<span class="option-letter">${letters[i]}</span>${opt}`;
+      btn.onclick = () => selectAnswer(i);
+      opts.appendChild(btn);
+    });
+
+    answered = false;
+    document.getElementById('quizNextBtn').classList.remove('visible');
+  }
+
+  function selectAnswer(idx) {
+    if (answered) return;
+    answered = true;
+    const q = questions[currentQ];
+    const btns = document.querySelectorAll('.quiz-option');
+
+    btns.forEach(b => b.classList.add('disabled'));
+
+    const isAllCorrect = allCorrectQ.includes(currentQ);
+
+    if (isAllCorrect || idx === q.correct) {
+      btns[idx].classList.add('correct');
+      score++;
+    } else {
+      btns[idx].classList.add('wrong');
+      btns[q.correct].classList.add('correct');
+    }
+
+    document.getElementById('quizNextBtn').classList.add('visible');
+  }
+
+  document.getElementById('quizNextBtn').onclick = () => {
+    currentQ++;
+    if (currentQ < questions.length) {
+      loadQuestion();
+    } else {
+      showResult();
+    }
+  };
+
+  function showResult() {
+    document.getElementById('quizCard').style.display = 'none';
+    document.getElementById('quizNextBtn').style.display = 'none';
+    document.getElementById('quizQuestionNum').style.display = 'none';
+    document.getElementById('quizProgress').parentElement.style.display = 'none';
+
+    const pct = score * 10;
+    const result = document.getElementById('quizResult');
+    result.classList.add('visible');
+
+    const scoreEl = document.getElementById('resultScore');
+    const msgEl = document.getElementById('resultMessage');
+
+    scoreEl.textContent = pct + '%';
+
+    if (pct === 0) {
+      scoreEl.style.color = '#e8405a';
+      msgEl.textContent = 'Você não me ama???? 💔💔💔';
+      msgEl.style.color = '#e8405a';
+    } else if (pct <= 30) {
+      scoreEl.style.color = '#e8405a';
+      msgEl.textContent = 'Tá com outro né???? 👀';
+      msgEl.style.color = '#e8a040';
+    } else if (pct <= 60) {
+      scoreEl.style.color = '#f0d98a';
+      msgEl.textContent = 'Tá bom, até que me ama muito! 🥰';
+      msgEl.style.color = '#f0d98a';
+    } else if (pct <= 90) {
+      scoreEl.style.color = '#f7a8b5';
+      msgEl.textContent = 'Me ama muito mesmo né, Lenina? ❤️❤️❤️';
+      msgEl.style.color = '#f7a8b5';
+    } else {
+      scoreEl.style.color = '#40c870';
+      msgEl.innerHTML = 'MEU DEUS VOCÊ ME AMA MUITOOOOO,<br>EU TAMBÉM TE AMO NESSE NÍVEL!!! 🥹❤️🔥';
+      msgEl.style.color = '#a0ffcc';
+    }
+  }
+
+  function restartQuiz() {
+    currentQ = 0;
+    score = 0;
+    document.getElementById('quizCard').style.display = '';
+    document.getElementById('quizNextBtn').style.display = '';
+    document.getElementById('quizQuestionNum').style.display = '';
+    document.getElementById('quizProgress').parentElement.style.display = '';
+    document.getElementById('quizResult').classList.remove('visible');
+    document.getElementById('resultImagePreview').style.display = 'none';
+    loadQuestion();
+  }
+
+  // image upload
+  document.getElementById('resultImageInput').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = document.getElementById('resultImagePreview');
+      img.src = ev.target.result;
+      img.style.display = 'block';
+    };
+    reader.readAsDataURL(file);
+  });
+
+  loadQuestion();
+
+  // ── SCROLL REVEAL ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
